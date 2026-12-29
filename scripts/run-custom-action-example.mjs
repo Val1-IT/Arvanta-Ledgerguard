@@ -2,6 +2,7 @@
 import { existsSync, mkdirSync, symlinkSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readDemoArgs } from './lib/demo-args.mjs';
 import { runPnpm, runTsx } from './lib/run-pnpm.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -15,7 +16,7 @@ function ensureLink(target, dest) {
   symlinkSync(target, dest, type);
 }
 
-const extra = process.argv.slice(2);
+const extra = readDemoArgs('example:custom', 'Use a custom action to reverse a duplicate invoice line in memory.');
 process.stdout.write('Installing custom-action example packages (tsx, decimal.js, zod — not the Next.js app)…\n');
 runPnpm(
   ['install', '--frozen-lockfile', '--ignore-workspace', '--reporter', 'silent'],
